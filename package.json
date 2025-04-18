@@ -1,22 +1,14 @@
 {
   "name": "easy-wysiwyg",
-  "version": "2.0.0",
-  "main": "./dist/easy-wysiwyg.umd.js",
-  "module": "./dist/easy-wysiwyg.es.js",
-  "files": [
-    "dist"
-  ],
-  "exports": {
-    ".": {
-      "import": "./dist/easy-wysiwyg.es.js",
-      "require": "./dist/easy-wysiwyg.umd.js"
-    }
+  "version": "1.0.3",
+  "main": "dist/index.js",
+  "files": ["dist"],
+  "scripts": {
+    "build": "babel src --out-dir dist --extensions .jsx"
   },
   "peerDependencies": {
     "react": "^18.0.0",
     "react-dom": "^18.0.0"
   },
-  "dependencies": {
-    "easy-wysiwyg": "file:easy-wysiwyg-1.0.0.tgz"
-  }
+  "dependencies": {}
 }

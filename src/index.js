@@ -1,4 +1,4 @@
-import Editor from './lib/Editor';
-import './lib/editor.css'; // optional if you want styles auto-loaded
+// src/index.jsx
+import Editor from "./Editor";
 
 export default Editor;
