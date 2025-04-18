@@ -11,7 +11,8 @@
     }
   },
   "files": [
-    "dist"
+    "dist",
+    "src/styles/global.css"
   ],
   "scripts": {
     "build": "npx babel src --out-dir dist --extensions \".js,.jsx\""
