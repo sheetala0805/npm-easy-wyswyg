@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Reusable Button */
+.btn {
+  @apply px-2 py-1 text-sm border rounded bg-white hover:bg-gray-200 transition-all;
+}
+
+/* Toolbar container */
+.toolbar {
+  @apply flex flex-wrap items-center gap-2 border rounded-t-lg p-2 bg-gray-100;
+}
+
+/* Editor input box */
+.editor {
+  @apply min-h-[200px] border border-t-0 rounded-b-lg p-4 focus:outline-none bg-white;
+}
+
+/* Color Picker */
+.color-input {
+  @apply w-6 h-6 border rounded cursor-pointer;
+}
+
+/* Dropdowns */
+.dropdown {
+  @apply text-sm border px-2 py-1 rounded;
+}
