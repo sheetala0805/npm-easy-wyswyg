@@ -19,14 +19,14 @@ const Editor = ({ value = '', onChange }) => {
   };
 
   return (
-    <div style={{ width: '100%', maxWidth: '800px'}}>
+    <div style={{ width: '100%', maxWidth: '800px' }}>
       {/* Toolbar */}
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', border: '1px solid #ddd', padding: '10px', backgroundColor: '#f9f9f9' }}>
-        <button type='button' onClick={() => format('bold')} style={buttonStyle}>B</button>
-        <button type='button' onClick={() => format('italic')} style={buttonStyle}>I</button>
-        <button type='button' onClick={() => format('underline')} style={buttonStyle}>U</button>
-        <button type='button' onClick={insertLink} style={buttonStyle}>🔗</button>
-        <button type='button' onClick={() => format('removeFormat')} style={{ ...buttonStyle, color: 'red' }}>✖</button>
+        <span onClick={() => format('bold')} style={buttonStyle}>B</span>
+        <span onClick={() => format('italic')} style={buttonStyle}>I</span>
+        <span onClick={() => format('underline')} style={buttonStyle}>U</span>
+        <span onClick={insertLink} style={buttonStyle}>🔗</span>
+        <span onClick={() => format('removeFormat')} style={{ ...buttonStyle, color: 'red' }}>✖</span>
 
         <select onChange={(e) => format('formatBlock', e.target.value)} style={selectStyle}>
           <option value="">Text</option>
@@ -47,9 +47,9 @@ const Editor = ({ value = '', onChange }) => {
 
         <input type="color" onChange={(e) => format('foreColor', e.target.value)} title="Text Color" style={colorInputStyle} />
 
-        <button type='button'  onClick={() => format('justifyLeft')} style={buttonStyle}>⬅</button>
-        <button type='button' onClick={() => format('justifyCenter')} style={buttonStyle}>⬍</button>
-        <button type='button' onClick={() => format('justifyRight')} style={buttonStyle}>➡</button>
+        <span onClick={() => format('justifyLeft')} style={buttonStyle}>⬅</span>
+        <span onClick={() => format('justifyCenter')} style={buttonStyle}>⬍</span>
+        <span onClick={() => format('justifyRight')} style={buttonStyle}>➡</span>
       </div>
 
       {/* Editor */}
@@ -58,19 +58,29 @@ const Editor = ({ value = '', onChange }) => {
         contentEditable
         dangerouslySetInnerHTML={{ __html: value }}
         onInput={handleInput}
-        style={{ minHeight: '200px', border: '1px solid #ddd', borderTop: '0', padding: '20px', backgroundColor: 'white', borderRadius: '0 0 5px 5px', outline: 'none' }}
+        style={{
+          minHeight: '200px',
+          border: '1px solid #ddd',
+          borderTop: '0',
+          padding: '20px',
+          backgroundColor: 'white',
+          borderRadius: '0 0 5px 5px',
+          outline: 'none'
+        }}
       />
     </div>
   );
 };
 
-// Inline styles for the buttons and other elements
+// Styled spans instead of buttons
 const buttonStyle = {
   padding: '5px 10px',
   border: '1px solid #ccc',
   backgroundColor: '#f1f1f1',
   borderRadius: '4px',
   cursor: 'pointer',
+  userSelect: 'none',
+  display: 'inline-block',
 };
 
 const selectStyle = {
