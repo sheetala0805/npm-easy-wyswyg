@@ -1,4 +1,2 @@
-// src/index.jsx
-import Editor from "./Editor";
-
+import Editor from './Editor.jsx';
 export default Editor;

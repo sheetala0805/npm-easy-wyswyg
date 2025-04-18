@@ -1,16 +1,43 @@
 {
   "name": "easy-wysiwyg",
   "version": "4.0.0",
+  "description": "WYSWYG",
   "main": "dist/index.js",
-  "files": [
-    "dist"
-  ],
+  "module": "dist/index.js",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "require": "./dist/index.js"
+    }
+  },
+  "files": ["dist"],
   "scripts": {
-    "build": "babel src --out-dir dist --extensions .jsx"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "npx babel src --out-dir dist --extensions \".js,.jsx\""
   },
   "peerDependencies": {
     "react": "^18.0.0",
     "react-dom": "^18.0.0"
   },
-  "dependencies": {}
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sp-soni/npm-easy-wyswyg.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/sp-soni/npm-easy-wyswyg/issues"
+  },
+  "homepage": "https://github.com/sp-soni/npm-easy-wyswyg#readme",
+  "dependencies": {
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@babel/cli": "^7.27.0",
+    "@babel/preset-env": "^7.26.9",
+    "@babel/preset-react": "^7.26.3"
+  }
 }

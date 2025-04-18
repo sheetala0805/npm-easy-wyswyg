@@ -1,32 +1,26 @@
-// src/Editor.jsx
-import React, { useRef } from "react";
-import "./editor.css";
+import React, { useRef } from 'react';
 
-const Editor = ({ value = "", onChange }) => {
-  const ref = useRef(null);
+const Editor = ({ value = '', onChange }) => {
+  const editorRef = useRef();
 
   const handleInput = () => {
-    onChange?.(ref.current.innerHTML);
-  };
-
-  const format = (command) => {
-    document.execCommand(command);
-    ref.current.focus();
+    const html = editorRef.current.innerHTML;
+    onChange && onChange(html);
   };
 
   return (
-    <div>
-      <button onClick={() => format("bold")}><b>B</b></button>
-      <button onClick={() => format("italic")}><i>I</i></button>
-      <button onClick={() => format("underline")}><u>U</u></button>
-      <div
-        contentEditable
-        ref={ref}
-        onInput={handleInput}
-        dangerouslySetInnerHTML={{ __html: value }}
-        style={{ border: "1px solid #ccc", padding: "10px", minHeight: "150px" }}
-      />
-    </div>
+    <div
+      ref={editorRef}
+      contentEditable
+      dangerouslySetInnerHTML={{ __html: value }}
+      onInput={handleInput}
+      style={{
+        minHeight: '150px',
+        border: '1px solid #ccc',
+        padding: '10px',
+        borderRadius: '5px'
+      }}
+    />
   );
 };
 
