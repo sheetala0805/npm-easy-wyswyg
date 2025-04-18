@@ -14,9 +14,8 @@
     "dist"
   ],
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "build": "npx babel src --out-dir dist --extensions \".js,.jsx\""
-  },
+  "build": "npx babel src --out-dir dist --extensions \".js,.jsx\""
+},
   "peerDependencies": {
     "react": "^18.0.0",
     "react-dom": "^18.0.0"
