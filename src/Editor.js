@@ -19,14 +19,14 @@ const Editor = ({ value = '', onChange }) => {
   };
 
   return (
-    <div style={{ width: '100%', maxWidth: '800px', margin: 'auto' }}>
+    <div style={{ width: '100%', maxWidth: '800px'}}>
       {/* Toolbar */}
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', border: '1px solid #ddd', padding: '10px', backgroundColor: '#f9f9f9' }}>
-        <button onClick={() => format('bold')} style={buttonStyle}>B</button>
-        <button onClick={() => format('italic')} style={buttonStyle}>I</button>
-        <button onClick={() => format('underline')} style={buttonStyle}>U</button>
-        <button onClick={insertLink} style={buttonStyle}>🔗</button>
-        <button onClick={() => format('removeFormat')} style={{ ...buttonStyle, color: 'red' }}>✖</button>
+        <button type='button' onClick={() => format('bold')} style={buttonStyle}>B</button>
+        <button type='button' onClick={() => format('italic')} style={buttonStyle}>I</button>
+        <button type='button' onClick={() => format('underline')} style={buttonStyle}>U</button>
+        <button type='button' onClick={insertLink} style={buttonStyle}>🔗</button>
+        <button type='button' onClick={() => format('removeFormat')} style={{ ...buttonStyle, color: 'red' }}>✖</button>
 
         <select onChange={(e) => format('formatBlock', e.target.value)} style={selectStyle}>
           <option value="">Text</option>
@@ -47,9 +47,9 @@ const Editor = ({ value = '', onChange }) => {
 
         <input type="color" onChange={(e) => format('foreColor', e.target.value)} title="Text Color" style={colorInputStyle} />
 
-        <button onClick={() => format('justifyLeft')} style={buttonStyle}>⬅</button>
-        <button onClick={() => format('justifyCenter')} style={buttonStyle}>⬍</button>
-        <button onClick={() => format('justifyRight')} style={buttonStyle}>➡</button>
+        <button type='button'  onClick={() => format('justifyLeft')} style={buttonStyle}>⬅</button>
+        <button type='button' onClick={() => format('justifyCenter')} style={buttonStyle}>⬍</button>
+        <button type='button' onClick={() => format('justifyRight')} style={buttonStyle}>➡</button>
       </div>
 
       {/* Editor */}
