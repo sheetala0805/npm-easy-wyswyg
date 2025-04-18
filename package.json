@@ -1,6 +1,6 @@
 {
   "name": "easy-wysiwyg",
-  "version": "4.0.9",
+  "version": "4.0.10",
   "description": "WYSWYG",
   "main": "dist/index.js",
   "module": "dist/index.js",
