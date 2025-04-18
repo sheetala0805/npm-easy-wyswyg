@@ -19,44 +19,16 @@ const Editor = ({ value = '', onChange }) => {
   };
 
   return (
-    <div className="w-full max-w-3xl mx-auto">
+    <div style={{ width: '100%', maxWidth: '800px', margin: 'auto' }}>
       {/* Toolbar */}
-      <div className="flex items-center gap-2 p-2 border-b bg-gray-200 rounded-t-lg">
-        <button
-          onClick={() => format('bold')}
-          className="px-4 py-2 bg-gray-300 rounded hover:bg-gray-400 transition"
-        >
-          <b>B</b>
-        </button>
-        <button
-          onClick={() => format('italic')}
-          className="px-4 py-2 bg-gray-300 rounded hover:bg-gray-400 transition"
-        >
-          <i>I</i>
-        </button>
-        <button
-          onClick={() => format('underline')}
-          className="px-4 py-2 bg-gray-300 rounded hover:bg-gray-400 transition"
-        >
-          <u>U</u>
-        </button>
-        <button
-          onClick={insertLink}
-          className="px-4 py-2 bg-gray-300 rounded hover:bg-gray-400 transition"
-        >
-          🔗
-        </button>
-        <button
-          onClick={() => format('removeFormat')}
-          className="px-4 py-2 bg-red-500 text-white rounded hover:bg-red-600 transition"
-        >
-          ✖
-        </button>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', border: '1px solid #ddd', padding: '10px', backgroundColor: '#f9f9f9' }}>
+        <button onClick={() => format('bold')} style={buttonStyle}>B</button>
+        <button onClick={() => format('italic')} style={buttonStyle}>I</button>
+        <button onClick={() => format('underline')} style={buttonStyle}>U</button>
+        <button onClick={insertLink} style={buttonStyle}>🔗</button>
+        <button onClick={() => format('removeFormat')} style={{ ...buttonStyle, color: 'red' }}>✖</button>
 
-        <select
-          onChange={(e) => format('formatBlock', e.target.value)}
-          className="px-2 py-1 bg-gray-300 rounded"
-        >
+        <select onChange={(e) => format('formatBlock', e.target.value)} style={selectStyle}>
           <option value="">Text</option>
           <option value="h1">H1</option>
           <option value="h2">H2</option>
@@ -64,10 +36,7 @@ const Editor = ({ value = '', onChange }) => {
           <option value="pre">Code</option>
         </select>
 
-        <select
-          onChange={(e) => format('fontSize', e.target.value)}
-          className="px-2 py-1 bg-gray-300 rounded"
-        >
+        <select onChange={(e) => format('fontSize', e.target.value)} style={selectStyle}>
           <option value="3">Normal</option>
           <option value="1">XS</option>
           <option value="2">SM</option>
@@ -76,31 +45,11 @@ const Editor = ({ value = '', onChange }) => {
           <option value="6">2XL</option>
         </select>
 
-        <input
-          type="color"
-          onChange={(e) => format('foreColor', e.target.value)}
-          title="Text Color"
-          className="w-8 h-8 p-0 border-none rounded"
-        />
+        <input type="color" onChange={(e) => format('foreColor', e.target.value)} title="Text Color" style={colorInputStyle} />
 
-        <button
-          onClick={() => format('justifyLeft')}
-          className="px-4 py-2 bg-gray-300 rounded hover:bg-gray-400 transition"
-        >
-          ⬅
-        </button>
-        <button
-          onClick={() => format('justifyCenter')}
-          className="px-4 py-2 bg-gray-300 rounded hover:bg-gray-400 transition"
-        >
-          ⬍
-        </button>
-        <button
-          onClick={() => format('justifyRight')}
-          className="px-4 py-2 bg-gray-300 rounded hover:bg-gray-400 transition"
-        >
-          ➡
-        </button>
+        <button onClick={() => format('justifyLeft')} style={buttonStyle}>⬅</button>
+        <button onClick={() => format('justifyCenter')} style={buttonStyle}>⬍</button>
+        <button onClick={() => format('justifyRight')} style={buttonStyle}>➡</button>
       </div>
 
       {/* Editor */}
@@ -109,10 +58,31 @@ const Editor = ({ value = '', onChange }) => {
         contentEditable
         dangerouslySetInnerHTML={{ __html: value }}
         onInput={handleInput}
-        className="min-h-[200px] border rounded-b-lg p-4 bg-white focus:outline-none"
+        style={{ minHeight: '200px', border: '1px solid #ddd', borderTop: '0', padding: '20px', backgroundColor: 'white', borderRadius: '0 0 5px 5px', outline: 'none' }}
       />
     </div>
   );
+};
+
+// Inline styles for the buttons and other elements
+const buttonStyle = {
+  padding: '5px 10px',
+  border: '1px solid #ccc',
+  backgroundColor: '#f1f1f1',
+  borderRadius: '4px',
+  cursor: 'pointer',
+};
+
+const selectStyle = {
+  padding: '5px',
+  border: '1px solid #ccc',
+  borderRadius: '4px',
+};
+
+const colorInputStyle = {
+  width: '30px',
+  height: '30px',
+  border: '1px solid #ccc',
 };
 
 export default Editor;
