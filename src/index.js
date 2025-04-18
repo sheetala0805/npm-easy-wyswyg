@@ -1,4 +1,4 @@
 import Editor from "./Editor.js"; 
-import './global.css';
+import "./styles/global.css";
 
 export default Editor;
