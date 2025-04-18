@@ -26,11 +26,20 @@ var Editor = function Editor(_ref) {
     var value = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : null;
     document.execCommand(command, false, value);
     handleInput();
+    placeCaretAtEnd(editorRef.current);
   };
   var insertLink = function insertLink() {
     var url = prompt('Enter a URL');
     if (url) format('createLink', url);
   };
+
+  // Set initial HTML only once
+  (0, _react.useEffect)(function () {
+    if (editorRef.current && !editorRef.current.innerHTML && value) {
+      editorRef.current.innerHTML = value;
+      placeCaretAtEnd(editorRef.current);
+    }
+  }, [value]);
   return /*#__PURE__*/_react["default"].createElement("div", {
     style: {
       width: '100%',
@@ -127,9 +136,6 @@ var Editor = function Editor(_ref) {
   }, "\u27A1")), /*#__PURE__*/_react["default"].createElement("div", {
     ref: editorRef,
     contentEditable: true,
-    dangerouslySetInnerHTML: {
-      __html: value
-    },
     onInput: handleInput,
     style: {
       minHeight: '200px',
@@ -142,6 +148,17 @@ var Editor = function Editor(_ref) {
     }
   }));
 };
+
+// ✅ Utility to move caret to the end
+function placeCaretAtEnd(el) {
+  el.focus();
+  var range = document.createRange();
+  range.selectNodeContents(el);
+  range.collapse(false); // Move caret to end
+  var sel = window.getSelection();
+  sel.removeAllRanges();
+  sel.addRange(range);
+}
 
 // Styled spans instead of buttons
 var buttonStyle = {

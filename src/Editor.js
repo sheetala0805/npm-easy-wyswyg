@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useRef, useEffect } from 'react';
 
 const Editor = ({ value = '', onChange }) => {
   const editorRef = useRef();
@@ -11,12 +11,21 @@ const Editor = ({ value = '', onChange }) => {
   const format = (command, value = null) => {
     document.execCommand(command, false, value);
     handleInput();
+    placeCaretAtEnd(editorRef.current);
   };
 
   const insertLink = () => {
     const url = prompt('Enter a URL');
     if (url) format('createLink', url);
   };
+
+  // Set initial HTML only once
+  useEffect(() => {
+    if (editorRef.current && !editorRef.current.innerHTML && value) {
+      editorRef.current.innerHTML = value;
+      placeCaretAtEnd(editorRef.current);
+    }
+  }, [value]);
 
   return (
     <div style={{ width: '100%', maxWidth: '800px' }}>
@@ -56,7 +65,6 @@ const Editor = ({ value = '', onChange }) => {
       <div
         ref={editorRef}
         contentEditable
-        dangerouslySetInnerHTML={{ __html: value }}
         onInput={handleInput}
         style={{
           minHeight: '200px',
@@ -71,6 +79,17 @@ const Editor = ({ value = '', onChange }) => {
     </div>
   );
 };
+
+// ✅ Utility to move caret to the end
+function placeCaretAtEnd(el) {
+  el.focus();
+  const range = document.createRange();
+  range.selectNodeContents(el);
+  range.collapse(false); // Move caret to end
+  const sel = window.getSelection();
+  sel.removeAllRanges();
+  sel.addRange(range);
+}
 
 // Styled spans instead of buttons
 const buttonStyle = {
