@@ -1,6 +1,6 @@
 {
   "name": "easy-wysiwyg",
-  "version": "4.0.0",
+  "version": "4.0.1",
   "description": "WYSWYG",
   "main": "dist/index.js",
   "module": "dist/index.js",
@@ -10,7 +10,9 @@
       "require": "./dist/index.js"
     }
   },
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "build": "npx babel src --out-dir dist --extensions \".js,.jsx\""
