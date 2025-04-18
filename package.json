@@ -1,6 +1,6 @@
 {
   "name": "easy-wysiwyg",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "main": "./dist/easy-wysiwyg.umd.js",
   "module": "./dist/easy-wysiwyg.es.js",
   "files": [
