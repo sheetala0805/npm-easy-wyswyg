@@ -34,8 +34,7 @@ var Editor = function Editor(_ref) {
   return /*#__PURE__*/_react["default"].createElement("div", {
     style: {
       width: '100%',
-      maxWidth: '800px',
-      margin: 'auto'
+      maxWidth: '800px'
     }
   }, /*#__PURE__*/_react["default"].createElement("div", {
     style: {
@@ -46,25 +45,25 @@ var Editor = function Editor(_ref) {
       padding: '10px',
       backgroundColor: '#f9f9f9'
     }
-  }, /*#__PURE__*/_react["default"].createElement("button", {
+  }, /*#__PURE__*/_react["default"].createElement("span", {
     onClick: function onClick() {
       return format('bold');
     },
     style: buttonStyle
-  }, "B"), /*#__PURE__*/_react["default"].createElement("button", {
+  }, "B"), /*#__PURE__*/_react["default"].createElement("span", {
     onClick: function onClick() {
       return format('italic');
     },
     style: buttonStyle
-  }, "I"), /*#__PURE__*/_react["default"].createElement("button", {
+  }, "I"), /*#__PURE__*/_react["default"].createElement("span", {
     onClick: function onClick() {
       return format('underline');
     },
     style: buttonStyle
-  }, "U"), /*#__PURE__*/_react["default"].createElement("button", {
+  }, "U"), /*#__PURE__*/_react["default"].createElement("span", {
     onClick: insertLink,
     style: buttonStyle
-  }, "\uD83D\uDD17"), /*#__PURE__*/_react["default"].createElement("button", {
+  }, "\uD83D\uDD17"), /*#__PURE__*/_react["default"].createElement("span", {
     onClick: function onClick() {
       return format('removeFormat');
     },
@@ -110,17 +109,17 @@ var Editor = function Editor(_ref) {
     },
     title: "Text Color",
     style: colorInputStyle
-  }), /*#__PURE__*/_react["default"].createElement("button", {
+  }), /*#__PURE__*/_react["default"].createElement("span", {
     onClick: function onClick() {
       return format('justifyLeft');
     },
     style: buttonStyle
-  }, "\u2B05"), /*#__PURE__*/_react["default"].createElement("button", {
+  }, "\u2B05"), /*#__PURE__*/_react["default"].createElement("span", {
     onClick: function onClick() {
       return format('justifyCenter');
     },
     style: buttonStyle
-  }, "\u2B0D"), /*#__PURE__*/_react["default"].createElement("button", {
+  }, "\u2B0D"), /*#__PURE__*/_react["default"].createElement("span", {
     onClick: function onClick() {
       return format('justifyRight');
     },
@@ -144,13 +143,15 @@ var Editor = function Editor(_ref) {
   }));
 };
 
-// Inline styles for the buttons and other elements
+// Styled spans instead of buttons
 var buttonStyle = {
   padding: '5px 10px',
   border: '1px solid #ccc',
   backgroundColor: '#f1f1f1',
   borderRadius: '4px',
-  cursor: 'pointer'
+  cursor: 'pointer',
+  userSelect: 'none',
+  display: 'inline-block'
 };
 var selectStyle = {
   padding: '5px',
