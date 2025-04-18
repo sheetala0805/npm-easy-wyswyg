@@ -1,6 +1,6 @@
 {
   "name": "easy-wysiwyg",
-  "version": "4.0.1",
+  "version": "4.0.2",
   "description": "WYSWYG",
   "main": "dist/index.js",
   "module": "dist/index.js",
@@ -14,8 +14,8 @@
     "dist"
   ],
   "scripts": {
-  "build": "npx babel src --out-dir dist --extensions \".js,.jsx\""
-},
+    "build": "npx babel src --out-dir dist --extensions \".js,.jsx\""
+  },
   "peerDependencies": {
     "react": "^18.0.0",
     "react-dom": "^18.0.0"
